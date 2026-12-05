@@ -5,3 +5,6 @@ user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 user_pref("privacy.resistFingerprinting", false);
 user_pref("privacy.fingerprintingProtection", true);
 user_pref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme");
+
+// allow unsigned add-ons so the local tangerina theme (chrome/tangerina.xpi) can be installed
+user_pref("xpinstall.signatures.required", false);
