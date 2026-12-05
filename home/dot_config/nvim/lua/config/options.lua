@@ -60,6 +60,18 @@ vim.opt.selection = "inclusive" -- include last char in selection
 vim.opt.mouse = "a" -- enable mouse support
 vim.opt.clipboard:append("unnamedplus") -- use system clipboard
 
+-- Over SSH, copy via OSC 52 to the local terminal; paste reads the local register
+-- because OSC 52 reads are blocked/prompted by the terminal and hang `p`.
+if vim.env.SSH_TTY then
+  local copy = require("vim.ui.clipboard.osc52").copy
+  local paste = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
+
 vim.opt.modifiable = true -- allow buffer modifications
 vim.opt.encoding = "utf-8" -- set encoding
 
