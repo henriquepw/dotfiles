@@ -31,6 +31,7 @@ local setup_treesitter = function()
 		"tsx",
 		"bash",
 		"zig",
+		"templ",
 	}
 
 	local config = require("nvim-treesitter.config")
@@ -155,9 +156,23 @@ do
 	})
 end
 vim.lsp.config("gopls", {})
+vim.lsp.config("templ", {})
+-- html LSP: completion/hover em html e templ, com diretivas do Alpine.js via custom data;
+-- formatação fica com efm (biome) no html e com o templ LSP (templ fmt) no templ
+vim.lsp.config("html", {
+	filetypes = { "html", "templ" },
+	init_options = {
+		provideFormatter = false,
+		embeddedLanguages = { css = true, javascript = true },
+		configurationSection = { "html", "css", "javascript" },
+		dataPaths = { vim.fs.joinpath(vim.fn.stdpath("config"), "data", "alpine.json") },
+	},
+})
+vim.lsp.config("htmx", { filetypes = { "html", "templ" } })
 vim.lsp.config("clangd", {})
 vim.lsp.config("rust-analyzer", {})
 vim.lsp.config("tailwindcss", {})
+vim.lsp.config("sqls", {})
 
 -- biome LSP (diagnostics): only attach when the repo root has a biome config; formatting stays with efm
 vim.lsp.config("biome", {
@@ -344,9 +359,13 @@ vim.lsp.enable({
 	"bashls",
 	"vtsls",
 	"gopls",
+	"templ",
+	"html",
+	"htmx",
 	"clangd",
 	"rust-analyzer",
 	"tailwindcss",
+	"sqls",
 })
 
 local augroup = vim.api.nvim_create_augroup("lsp", { clear = true })
@@ -376,7 +395,7 @@ end
 
 vim.api.nvim_create_autocmd("LspAttach", { group = augroup, callback = lsp_on_attach })
 
--- Format on save (only real file buffers); prefer oxfmt, then efm, fall back to any LSP that can format
+-- Format on save (only real file buffers); prefer oxfmt, then efm, then templ, fall back to any LSP that can format
 vim.api.nvim_create_autocmd("BufWritePre", {
 	group = augroup,
 	callback = function(args)
@@ -396,7 +415,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 			return
 		end
 
-		local preferred = vim.iter({ "oxfmt", "efm" }):find(function(name)
+		local preferred = vim.iter({ "oxfmt", "efm", "templ" }):find(function(name)
 			return vim.iter(clients):any(function(c)
 				return c.name == name
 			end)
