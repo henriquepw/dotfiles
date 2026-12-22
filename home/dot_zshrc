@@ -8,6 +8,11 @@ if ! [[ "$PATH" =~ "$HOME/go/bin" ]]; then
     PATH="$PATH:$HOME/go/bin"
 fi
 
+# Cargo
+if ! [[ "$PATH" =~ "$HOME/.cargo/bin" ]]; then
+    PATH="$PATH:$HOME/.cargo/bin"
+fi
+
 # android
 export JAVA_HOME="$(brew --prefix openjdk@17)/libexec"
 export ANDROID_HOME="$HOME/Android/Sdk"
