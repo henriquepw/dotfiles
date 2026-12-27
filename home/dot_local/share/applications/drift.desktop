@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Music
+Comment=Music Player
+Exec=ghostty --class=pw.henrique.music -e zsh -lic "exec drift"
+Icon=media-playback-start
+Terminal=false
+Categories=AudioVideo;Audio;
