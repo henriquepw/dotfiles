@@ -1,0 +1,8 @@
+[Unit]
+Description=Monta sftp://bellhart.local/ (atalho ~/server)
+After=network-online.target
+
+[Service]
+Type=oneshot
+# gio mount falha se já estiver montado, então só monta quando necessário
+ExecStart=/bin/sh -c '/usr/bin/gio info sftp://bellhart.local/ >/dev/null 2>&1 || /usr/bin/gio mount sftp://bellhart.local/'

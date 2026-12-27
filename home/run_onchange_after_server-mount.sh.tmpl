@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# habilita a montagem automática do sftp://bellhart.local/ (~/server)
+# service hash: {{ include "dot_config/systemd/user/server-mount.service" | sha256sum }}
+# timer hash: {{ include "dot_config/systemd/user/server-mount.timer" | sha256sum }}
+set -euo pipefail
+
+systemctl --user daemon-reload
+systemctl --user enable --now server-mount.timer
+systemctl --user start server-mount.service
