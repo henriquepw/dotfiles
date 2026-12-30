@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Foca a janela do T3 Code (indo para a tag dela) ou abre o app se não houver.
+set -euo pipefail
+
+id=$(mmsg get all-clients |
+	jq -r 'first(.clients[] | select(.appid == "com.t3tools.T3Code") | .id) // empty')
+
+if [[ -n $id ]]; then
+	exec mmsg dispatch "focusid,client,$id"
+fi
+exec gtk-launch t3_code_beta
